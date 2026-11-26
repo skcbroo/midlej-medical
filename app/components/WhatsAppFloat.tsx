@@ -1,15 +1,16 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
   MIDLEJ_WHATSAPP_HREF,
   PLENOMED_WHATSAPP_HREF,
-  CONSORCIO_WHATSAPP_HREF,
   CFO_WHATSAPP_HREF,
   RAIOX_WHATSAPP_HREF,
   RAIOX_B_WHATSAPP_HREF,
   EXFINDOS_WHATSAPP_HREF,
   ADVOGADOS_WHATSAPP_HREF,
+  CREDITO_WHATSAPP_HREF,
 } from "@/lib/leadConstants";
 
 const GENERIC_HREF = `${MIDLEJ_WHATSAPP_HREF}?text=${encodeURIComponent(
@@ -23,20 +24,32 @@ const HIDE_ON = new Set(["/dolar"]);
 // LPs com link de WhatsApp específico (mensagem pré-preenchida própria).
 const PAGE_HREF: Record<string, string> = {
   "/plenomed": PLENOMED_WHATSAPP_HREF,
-  "/consorcio": CONSORCIO_WHATSAPP_HREF,
   "/cfo": CFO_WHATSAPP_HREF,
   "/raiox": RAIOX_WHATSAPP_HREF,
   "/raiox-b": RAIOX_B_WHATSAPP_HREF,
   "/exercicios-findos": EXFINDOS_WHATSAPP_HREF,
   "/advogados": ADVOGADOS_WHATSAPP_HREF,
+  "/credito": CREDITO_WHATSAPP_HREF,
 };
 
 // LPs que têm barra fixa de CTA no rodapé do mobile — sobe o botão flutuante
 // para não sobrepor a barra. No desktop fica na posição padrão.
-const RAISE_ON_MOBILE = new Set(["/plenomed", "/consorcio", "/cfo", "/raiox", "/raiox-b", "/exercicios-findos"]);
+const RAISE_ON_MOBILE = new Set(["/plenomed", "/cfo", "/raiox", "/raiox-b", "/exercicios-findos", "/credito"]);
 
 export function WhatsAppFloat() {
-  const pathname = usePathname();
+  const rawPath = usePathname();
+
+  // No subdomínio dedicado (ex.: credito.midlejcapital.com.br) o middleware
+  // reescreve "/" → "/credito", mas a URL na barra segue "/", então o
+  // usePathname() devolve "/". Lemos o host no cliente para resolver o path
+  // efetivo da LP e manter a mensagem pré-preenchida + o deslocamento mobile.
+  const [subdomainPath, setSubdomainPath] = useState<string | null>(null);
+  useEffect(() => {
+    const host = window.location.hostname.toLowerCase();
+    if (host.startsWith("credito.")) setSubdomainPath("/credito");
+  }, []);
+
+  const pathname = subdomainPath ?? rawPath;
 
   if (pathname && HIDE_ON.has(pathname)) return null;
 
