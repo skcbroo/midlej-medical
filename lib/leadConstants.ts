@@ -32,6 +32,22 @@ export const CONSORCIO_WHATSAPP_HREF = `${MIDLEJ_WHATSAPP_HREF}?text=${encodeURI
   CONSORCIO_WHATSAPP_MESSAGE,
 )}`;
 
+/* ─────────────────────────────────────────────────────────
+   LP /credito — Crédito / empréstimo (público amplo, B2C)
+   Produto de massa: crédito pessoal, inclusive sem garantia.
+   Tom institucional da home, copy acessível ("povão"). Canal:
+   SOMENTE WhatsApp, com mensagem pré-preenchida própria.
+   ⚠️ Compliance: sem prometer aprovação, taxa, valor ou prazo;
+   sem "aprovação garantida", "sem consulta" ou "dinheiro na hora".
+   Crédito sempre sujeito a análise. Condições (taxas, CET, prazo)
+   só na proposta. Não é oferta de valor mobiliário.
+   ───────────────────────────────────────────────────────── */
+export const CREDITO_WHATSAPP_MESSAGE =
+  "Olá! Quero simular um empréstimo com a Midlej.";
+export const CREDITO_WHATSAPP_HREF = `${MIDLEJ_WHATSAPP_HREF}?text=${encodeURIComponent(
+  CREDITO_WHATSAPP_MESSAGE,
+)}`;
+
 // Canal de contato da LP /cfo (servidores públicos — somente WhatsApp).
 export const CFO_WHATSAPP_MESSAGE =
   "Olá! Sou servidor público e quero transformar minha estabilidade em patrimônio e renda para o futuro. Quero avaliar meu planejamento com a Midlej.";

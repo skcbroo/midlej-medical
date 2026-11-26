@@ -97,6 +97,19 @@ export function middleware(request: NextRequest) {
     return res;
   }
 
+  // credito.* → reescreve para /credito{path}. Subdomínio dedicado da LP
+  // de crédito (público amplo). URL na barra fica limpa (sem /credito):
+  //   credito.midlejcapital.com.br/        → rewrite /credito
+  // É rewrite, não redirect. A rota /credito segue acessível no domínio
+  // principal como fallback; a canonical de SEO aponta para o subdomínio.
+  if (host.startsWith("credito.")) {
+    if (pathname.startsWith("/credito")) {
+      return NextResponse.next();
+    }
+    url.pathname = pathname === "/" ? "/credito" : `/credito${pathname}`;
+    return NextResponse.rewrite(url);
+  }
+
   // education.* → reescreve para /mentoria{path}.
   if (host.startsWith("education.")) {
     // Se já vier prefixado por algum motivo, deixa fluir.
