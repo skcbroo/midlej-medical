@@ -100,7 +100,7 @@ const TEAM = [
   },
   {
     name: "Guilherme José",
-    role: "Diretor de Tecnologia",
+    role: "Diretor de Tecnologia · Sócio",
     bio: "Graduado na área de tecnologia pela Universidade de Brasília. Responsável pelos sistemas de originação, pela análise de dados das carteiras e pela automação que dá escala à avaliação de ativos.",
     photo: "/Guilherme.jpeg",
     initials: "GJ",
