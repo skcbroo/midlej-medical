@@ -1,28 +1,15 @@
 import { type NextRequest, NextResponse } from "next/server";
 
 /**
- * Subdomain routing — Midlej Capital.
+ * Middleware — Midlej Capital.
  *
- * Vercel project serve 3 domínios apontando pra mesma build:
- *   - midlejcapital.com.br        → hub principal, /investimentos, /plenomed
- *   - www.midlejcapital.com.br    → mesmo que acima (tratado como root)
- *   - education.midlejcapital.com.br → APENAS /mentoria/*
+ * O site hoje serve apenas duas superfícies:
+ *   - /          → home (special situations)
+ *   - /dashboard → painel comercial interno (via painel.midlejcapital.com.br)
  *
- * Este middleware reescreve a URL internamente quando o host é o
- * subdomínio education:
- *   - education.midlejcapital.com.br/           → rewrite /mentoria
- *   - education.midlejcapital.com.br/raio-x     → rewrite /mentoria/raio-x
- *   - education.midlejcapital.com.br/ebook      → rewrite /mentoria/ebook
- *
- * A URL na barra do navegador permanece limpa (sem o prefixo /mentoria) —
- * é rewrite, não redirect. Para o usuário, education é uma propriedade
- * independente da mentoria.
- *
- * Os outros domínios (midlejcapital.com.br + www) seguem o roteamento
- * nativo do Next: /, /investimentos, /mentoria/*, /plenomed continuam
- * acessíveis para devs e fallback. A canonicalização SEO entre os
- * domínios deve ser feita via `metadataBase` + `alternates.canonical`
- * por rota, em iteração futura.
+ * As LPs de campanha e seus subdomínios dedicados (credito.*, education.*)
+ * foram descontinuados. A única responsabilidade restante deste middleware é
+ * proteger o painel comercial com o segmento secreto na URL.
  */
 export function middleware(request: NextRequest) {
   const host = (request.headers.get("host") ?? "").toLowerCase();
@@ -97,31 +84,9 @@ export function middleware(request: NextRequest) {
     return res;
   }
 
-  // credito.* → reescreve para /credito{path}. Subdomínio dedicado da LP
-  // de crédito (público amplo). URL na barra fica limpa (sem /credito):
-  //   credito.midlejcapital.com.br/        → rewrite /credito
-  // É rewrite, não redirect. A rota /credito segue acessível no domínio
-  // principal como fallback; a canonical de SEO aponta para o subdomínio.
-  if (host.startsWith("credito.")) {
-    if (pathname.startsWith("/credito")) {
-      return NextResponse.next();
-    }
-    url.pathname = pathname === "/" ? "/credito" : `/credito${pathname}`;
-    return NextResponse.rewrite(url);
-  }
-
-  // education.* → reescreve para /mentoria{path}.
-  if (host.startsWith("education.")) {
-    // Se já vier prefixado por algum motivo, deixa fluir.
-    if (pathname.startsWith("/mentoria")) {
-      return NextResponse.next();
-    }
-    url.pathname = pathname === "/" ? "/mentoria" : `/mentoria${pathname}`;
-    return NextResponse.rewrite(url);
-  }
-
-  // Outros hosts: passa direto. /mentoria, /investimentos, /plenomed
-  // seguem disponíveis no domínio principal por enquanto.
+  // As LPs e seus subdomínios (credito.*, education.*) foram descontinuados:
+  // o site hoje serve apenas a home (/) e o painel comercial (/dashboard).
+  // Qualquer outro host passa direto para o roteamento nativo do Next.
   return NextResponse.next();
 }
 
