@@ -83,6 +83,7 @@ const TEAM = [
     bio: "Advogado empresarial e presidente da Comissão de Recuperação de Crédito e Execução Cível da OAB/DF. Lidera a originação e a estruturação jurídica das operações de special situations e a aquisição de ativos judiciais.",
     photo: "/lucas.jpeg",
     initials: "LM",
+    objectPosition: "top",
   },
   {
     name: "Elisa Teles",
@@ -90,6 +91,7 @@ const TEAM = [
     bio: "Advogada com vasta experiência em finanças, adquirida em escritório de grande porte. Responsável pela estruturação financeira das operações e pela análise de viabilidade e precificação das aquisições.",
     photo: "/elisa-teles.jpg",
     initials: "ET",
+    objectPosition: "top",
   },
   {
     name: "Breno Barreto",
@@ -97,6 +99,7 @@ const TEAM = [
     bio: "Responsável pela operação e governança das aquisições. Coordena os processos de due diligence, o acompanhamento das recuperações e a conformidade de cada operação estruturada.",
     photo: "/breno.jpeg",
     initials: "BB",
+    objectPosition: "top",
   },
   {
     name: "Guilherme José",
@@ -104,6 +107,9 @@ const TEAM = [
     bio: "Graduado na área de tecnologia pela Universidade de Brasília. Responsável pelos sistemas de originação, pela análise de dados das carteiras e pela automação que dá escala à avaliação de ativos.",
     photo: "/Guilherme.jpeg",
     initials: "GJ",
+    // Retrato mais alto que os demais — ancora o recorte abaixo do topo
+    // para enquadrar o busto (não só cabeça/ombros).
+    objectPosition: "50% 28%",
   },
 ];
 
@@ -393,8 +399,8 @@ function HomeEquipe() {
                   alt={member.name}
                   width={100}
                   height={100}
-                  className="rounded-xl object-cover object-top flex-shrink-0 self-center"
-                  style={{ width: 100, height: 100 }}
+                  className="rounded-xl object-cover flex-shrink-0 self-center"
+                  style={{ width: 100, height: 100, objectPosition: member.objectPosition }}
                 />
               ) : (
                 <div
