@@ -95,7 +95,7 @@ const TEAM = [
   },
   {
     name: "Breno Barreto",
-    role: "Head de Operações · Sócio",
+    role: "Diretor de Operações · Sócio",
     bio: "Responsável pela operação e governança das aquisições. Coordena os processos de due diligence, o acompanhamento das recuperações e a conformidade de cada operação estruturada.",
     photo: "/breno.jpeg",
     initials: "BB",
